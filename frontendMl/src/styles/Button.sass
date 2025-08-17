@@ -1,0 +1,43 @@
+.button
+  width: 100%
+  border: none
+  padding: 12px 24px
+  font-size: 1rem
+  border-radius: 6px
+  cursor: pointer
+  margin-bottom: 12px
+  transition: all 0.3s ease
+  font-family: inherit
+  font-weight: 500
+  text-align: center
+  display: inline-block
+  text-decoration: none
+
+  &:disabled
+    opacity: 0.6
+    cursor: not-allowed
+    transform: none
+    box-shadow: none
+
+  // Primary theme
+  &--primary
+    background: #3483fa
+    color: white
+
+    &:hover
+      background: #2968c8
+
+    &:active
+      background: #1f4e8c
+
+  // Secondary theme
+  &--secondary
+    background: #4189e626
+    color: #3483fa
+    border: 1px solid #e0e0e0
+
+    &:hover
+      background: #3483fa40
+
+    &:active
+      background: #2968c840

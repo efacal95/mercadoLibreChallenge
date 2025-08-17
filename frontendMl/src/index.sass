@@ -1,0 +1,156 @@
+// Importar estilos de componentes
+@use './styles/Button.sass'
+@use './styles/Layout.sass'
+@use './styles/SearchResults.sass'
+@use './styles/ProductDetail.sass'
+
+#root
+  width: 100%
+  margin: 0 auto
+
+a
+  font-weight: 500
+  color: #646cff
+  text-decoration: inherit
+  outline: none
+
+  &:hover
+    color: #535bf2
+
+  &:focus-visible
+    box-shadow: 0 0 0 2px #fff, 0 0 0 3px #2968C8, 0 0 0 5px rgba(65, 137, 230, 0.3)
+
+body
+  margin: 0
+  display: flex
+  place-items: center
+  min-width: 320px
+  min-height: 100vh
+
+h1
+  font-size: 3.2em
+  line-height: 1.1
+
+button
+  // border-radius: 8px
+  border: 1px solid transparent
+  padding: 0.6em 1.2em
+  font-size: 1em
+  font-weight: 500
+  font-family: inherit
+  background-color: #1a1a1a
+  cursor: pointer
+  transition: border-color 0.25s
+  outline: none
+
+  &:hover
+    border-color: #646cff
+
+  &:focus,
+  &:focus-visible
+    box-shadow: 0 0 0 2px #fff, 0 0 0 3px #2968C8, 0 0 0 5px rgba(65, 137, 230, 0.3)
+
+@media (prefers-color-scheme: light)
+  :root
+    color: #213547
+    background-color: #ffffff
+
+  a:hover
+    color: #747bff
+
+  button
+    background-color: #f9f9f9
+
+// Importar fuentes
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&display=swap')
+
+// Variables de fuentes
+$font-family-primary: 'Proxima Nova', -apple-system, 'Roboto', Arial, sans-serif
+
+// Reset y estilos globales
+*
+  margin: 0
+  padding: 0
+  box-sizing: border-box
+
+body
+  font-family: $font-family-primary
+  font-size: 16px
+  line-height: 1.5
+  color: #333
+  background-color: #f5f5f5
+
+// Aplicar la fuente a todos los elementos
+html, body, input, button, textarea, select
+  font-family: $font-family-primary
+
+// Clases utilitarias reutilizables
+.text-sm
+  font-size: 12px
+
+.text-md
+  font-size: 14px
+
+.text-lg
+  font-size: 16px
+
+.font-semibold
+  font-weight: 600
+
+.text-gray
+  color: #333
+
+.text-free-shipping
+  color: #00a650
+
+.flex
+  display: flex
+
+.justify-end
+  justify-content: flex-end
+
+.justify-start
+  justify-content: flex-start
+
+.items-center
+  align-items: center
+
+.w-full
+  width: 100%
+
+.ml-auto
+  margin-left: auto
+
+.text-xl
+  font-size: 2.2rem
+
+.leading-tight
+  line-height: 1.3
+
+.mb-4
+  margin-bottom: 1rem
+
+.mt-4
+  margin-top: 1rem
+
+.mb-1
+  margin-bottom: 0.25rem
+
+.mb-2
+  margin-bottom: 0.5rem
+
+.mb-0-5
+  margin-bottom: 2px
+
+.pd-1rem
+  padding: 1rem
+
+.bg-transparent
+  background: transparent
+
+// Estilos para elementos focuseables
+.product-title
+  &:focus
+    outline: 2px solid #3483fa
+    outline-offset: 2px
+    border-radius: 4px
