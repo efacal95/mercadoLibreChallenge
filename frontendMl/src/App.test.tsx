@@ -2,7 +2,6 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 import App from './App';
 
-// Mock de los componentes hijos para evitar dependencias complejas
 jest.mock('./components/layout/Layout', () => {
   return function MockLayout({ children }: { children: React.ReactNode }) {
     return (
@@ -26,7 +25,6 @@ jest.mock('./components/product/ProductDetail', () => {
   };
 });
 
-// Mock de react-router-dom para evitar conflictos con el Router interno
 jest.mock('react-router-dom', () => ({
   ...jest.requireActual('react-router-dom'),
   BrowserRouter: ({ children }: { children: React.ReactNode }) => <div data-testid="browser-router">{children}</div>,
@@ -56,7 +54,6 @@ describe('App', () => {
     const main = screen.getByTestId('main');
     expect(main).toBeTruthy();
 
-    // Verificar que el contenido está dentro del main
     expect(main.textContent).toContain('Bienvenido a Mercado Libre');
   });
 });

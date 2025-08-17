@@ -51,7 +51,6 @@ export interface ProductDetailResponse {
   item: ProductDetail;
 }
 
-// Mock completo emulando bdd
 export const allProductsMock: ProductItemWithDetail[] = [
   {
     author: {
@@ -188,7 +187,6 @@ export const allProductsMock: ProductItemWithDetail[] = [
   }
 ];
 
-// mock para detalle de producto
 export const productDetailMock: ProductDetailResponse = {
   author: {
     name: "Juan",

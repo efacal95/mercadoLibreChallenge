@@ -3,35 +3,27 @@ import { allProductsMock, ProductDetailResponse, SearchResponse } from '../data/
 
 const router = Router();
 
-// endpoint para búsqueda de productos
-// GET /api/items?q=query
 router.get('/search', (req: Request, res: Response) => {
     try {
         const query = req.query['q'] as string;
 
-        // Se puede buscar por nombre de producto o categoría
         let filteredResults : SearchResponse = {
             categories: [],
             items: []
         };
 
         if (query) {
-            // Buscar en el mock completo que incluye categorías
             const filteredProducts = allProductsMock.filter(item =>
                 item.title.toLowerCase().includes(query.toLowerCase()) ||
                 item.category.some(cat => cat.toLowerCase().includes(query.toLowerCase()))
             );
             
-            // Transformar a la respuesta esperada (sin categorías)
             filteredResults.items = filteredProducts.map(({ category, ...item }) => item);
             
-            // Crear array de categorías que TODOS los productos filtrados tienen en común
             if (filteredProducts.length > 0) {
-                // Obtener todas las categorías únicas de todos los productos
                 const allCategories = filteredProducts.flatMap(product => product.category);
                 const uniqueCategories = [...new Set(allCategories)];
                 
-                // Filtrar solo las categorías que TODOS los productos tienen
                 const commonCategories = uniqueCategories.filter(category => 
                     filteredProducts.every(product => product.category.includes(category))
                 );
@@ -57,8 +49,6 @@ router.get('/search', (req: Request, res: Response) => {
     }
 });
 
-// Endpoint para obtener detalle de producto por ID
-// GET /api/items/:id
 router.get('/:id', (req: Request, res: Response) => {
     try {
         const { id } = req.params;
@@ -72,7 +62,6 @@ router.get('/:id', (req: Request, res: Response) => {
             });
         }
 
-        // Transformar a ProductDetailResponse
         const productDetail: ProductDetailResponse = {
             author: product.author,
             item: {
