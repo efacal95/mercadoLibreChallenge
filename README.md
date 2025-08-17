@@ -127,18 +127,6 @@ GET /
 curl "http://localhost:3001/"
 ```
 
-## Optimizaciones Implementadas
-
-### Frontend
-- **Cache Local**: Búsquedas se cachean en localStorage por 5 minutos
-- **Hooks Personalizados**: `useSearchCache` para cache de búsquedas
-- **Navegación Inteligente**: "Volver al listado" redirige a búsqueda del producto actual
-
-### Backend
-- **Manejo de Errores**: Try-catch en todas las rutas
-- **CORS Configurado**: Permite requests desde frontend
-- **Health Check**: Endpoint `/` para verificar estado del servidor
-
 ## Stack tecnologico
 
 ### Frontend

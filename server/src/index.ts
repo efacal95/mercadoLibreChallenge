@@ -3,21 +3,17 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 import itemsRoutes from './routes/items';
 
-// Cargar variables de entorno
 dotenv.config();
 
 const app: Express = express();
 const port = process.env['PORT'] || 3001;
 
-// Middleware
 app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Rutas de la API
 app.use('/api/items', itemsRoutes);
 
-// Ruta de prueba y health check
 app.get('/', (_req: Request, res: Response) => {
     res.json({
         message: 'Servidor Express funcionando correctamente',
@@ -28,7 +24,6 @@ app.get('/', (_req: Request, res: Response) => {
     });
 });
 
-// Manejo de errores
 app.use((err: Error, _req: Request, res: Response, _next: Function) => {
     console.error('Error:', err.stack);
     res.status(500).json({
@@ -37,7 +32,6 @@ app.use((err: Error, _req: Request, res: Response, _next: Function) => {
     });
 });
 
-// Ruta 404 para rutas no encontradas
 app.use((req: Request, res: Response) => {
     res.status(404).json({
         error: 'Ruta no encontrada',

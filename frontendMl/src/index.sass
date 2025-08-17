@@ -1,4 +1,3 @@
-// Importar estilos de componentes
 @use './styles/Button.sass'
 @use './styles/Layout.sass'
 @use './styles/SearchResults.sass'
@@ -32,7 +31,6 @@ h1
   line-height: 1.1
 
 button
-  // border-radius: 8px
   border: 1px solid transparent
   padding: 0.6em 1.2em
   font-size: 1em
@@ -61,13 +59,11 @@ button
   button
     background-color: #f9f9f9
 
-// Importar fuentes
 @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&display=swap')
 
-// Variables de fuentes
 $font-family-primary: 'Proxima Nova', -apple-system, 'Roboto', Arial, sans-serif
 
-// Reset y estilos globales
+*
 *
   margin: 0
   padding: 0
@@ -80,11 +76,10 @@ body
   color: #333
   background-color: #f5f5f5
 
-// Aplicar la fuente a todos los elementos
 html, body, input, button, textarea, select
   font-family: $font-family-primary
 
-// Clases utilitarias reutilizables
+.text-sm
 .text-sm
   font-size: 12px
 
